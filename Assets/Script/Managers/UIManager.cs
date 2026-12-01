@@ -29,7 +29,7 @@ public class UIManager : MonoBehaviour
         FollowerManager.OnSelectedSlotChanged += HandleSelectedSlotChanged;
     }
 
-    void OnDisable()
+    void OnDisable()            
     {
         LevelExit.OnLevelCompleted -= ShowVictoryScreen;
         FollowerManager.OnAnimalAddedToQueue -= HandleAnimalAdded;
@@ -41,6 +41,8 @@ public class UIManager : MonoBehaviour
     {
         if (victoryScreen != null) victoryScreen.SetActive(false);
         else Debug.LogWarning("Coloque a tela de vitória no Inspector do UIManager");
+        if (queueContainer == null) Debug.LogWarning("Coloque o QueueContainer no Inspector do UIManager");
+        if (slotPrefab == null) Debug.LogWarning("Coloque o SlotPrefab no Inspector do UIManager");
     }
 
     void ShowVictoryScreen()
@@ -56,24 +58,23 @@ public class UIManager : MonoBehaviour
         GameObject newSlot = Instantiate(slotPrefab, queueContainer);
         spawnedSlots.Add(newSlot);
 
-        //Procura o Image
-        Image targetImage = newSlot.GetComponent<Image>();
-
-        //Slot tiver um específico para o ícone (A image pai serve para destacar a seleção do slot)
+        //Procura o filho específico do ícone do animal
         Transform iconChild = newSlot.transform.Find("Icon");
-        if (iconChild != null)
-        {
-            Image childImage = iconChild.GetComponent<Image>();
-            if (childImage != null)
-            {
-                targetImage = childImage;
-            }
-        }
+        Image iconImage = iconChild != null ? iconChild.GetComponent<Image>() : newSlot.GetComponent<Image>();
 
-        if (targetImage != null && animal.AnimalIcon != null)
+        if (iconImage != null)
         {
-            targetImage.sprite = animal.AnimalIcon;
-            targetImage.enabled = true;
+            if (animal.AnimalIcon != null)
+            {
+                iconImage.sprite = animal.AnimalIcon;
+                iconImage.color = Color.white; //Mantém as cores originais da arte
+                iconImage.enabled = true;
+            }
+            else
+            {
+                Debug.LogWarning($"Animal '{animal.name}' está sem AnimalIcon atribuído!");
+                iconImage.enabled = false;
+            }
         }
 
         RefreshSelectionVisuals();
@@ -117,6 +118,19 @@ public class UIManager : MonoBehaviour
             bool isSelected = (i == effectiveSelectedIndex);
 
             //Muda a cor da imagem de fundo/borda do slot
+            Transform highlightChild = slot.transform.Find("Highlight");
+            if (highlightChild != null)
+            {
+                highlightChild.gameObject.SetActive(isSelected);
+
+                Image highlightImage = highlightChild.GetComponent<Image>();
+                if (highlightImage != null && isSelected)
+                {
+                    highlightImage.color = Color.white;
+                }
+            }
+
+            // 2. Borda / base ("AnimalSlot") fica vermelha (selectedColor) quando selecionado
             Image slotBackground = slot.GetComponent<Image>();
             if (slotBackground != null)
             {

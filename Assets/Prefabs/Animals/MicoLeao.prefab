@@ -221,7 +221,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalFollower
   isMainAnimal: 0
-  animalIcon: {fileID: 7482667652216324306, guid: 56c47fe13d5c0c7449ec82501c3cfc52, type: 3}
+  animalIcon: {fileID: 5477223880276328807, guid: afe8f508aa87c404dbb3692ddc47ded3, type: 3}
   followSpeed: 5
 --- !u!54 &2072825573555886333
 Rigidbody:
