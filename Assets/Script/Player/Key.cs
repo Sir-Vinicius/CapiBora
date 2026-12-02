@@ -10,6 +10,7 @@ public class Key : MonoBehaviour
         if (other.CompareTag("Key"))
         {
             Debug.Log("Chave coletada");
+            OnKeyCollected?.Invoke();
             Destroy(other.gameObject);
         }
     }

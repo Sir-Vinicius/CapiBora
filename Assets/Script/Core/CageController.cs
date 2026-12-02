@@ -60,7 +60,9 @@ public class CageController : MonoBehaviour
             return;
 
         interactionTimer += Time.deltaTime;
-        //cageUI.SetProgress(interactionTimer / openInteractionTime);
+        cageUI.SetProgress(interactionTimer / openInteractionTime);
+
+        Debug.Log(hasKey);
 
         if (interactionTimer >= openInteractionTime)
         {
@@ -81,7 +83,7 @@ public class CageController : MonoBehaviour
 
         IsOpen = true;
         interactionTimer = 0f;
-        //cageUI.SetProgress(0f);
+        cageUI.SetProgress(0f);
 
         Debug.Log($"{name}: Jaula aberta!");
         unlockSound.PlayFeedbacks();
@@ -109,7 +111,7 @@ public class CageController : MonoBehaviour
             return;
         }
 
-        //cageUI.Show(transform);
+        cageUI.Show(transform);
 
         Debug.Log("Jogador detectado pela jaula!");
 
@@ -143,14 +145,14 @@ public class CageController : MonoBehaviour
             return;
 
         UnsubscribeFromInput();
-        //cageUI.Hide();
+        cageUI.Hide();
     }
 
     private void OnInteractStarted(InputAction.CallbackContext context)
     {
         if (!IsOpen)
         {
-            //cageUI.SetProgress(0f);
+            cageUI.SetProgress(0f);
             interactionTimer = 0f;
             interactHeld = true;
             return;
@@ -161,7 +163,7 @@ public class CageController : MonoBehaviour
 
     private void OnInteractCanceled(InputAction.CallbackContext context)
     {
-        //cageUI.SetProgress(0f);
+        cageUI.SetProgress(0f);
         interactHeld = false;
         interactionTimer = 0f;
     }
