@@ -140,7 +140,7 @@ GameObject:
   - component: {fileID: 178956030662246107}
   - component: {fileID: 7238450594594722431}
   m_Layer: 5
-  m_Name: CageUI (Canvas)
+  m_Name: CageUI(Canvas)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
