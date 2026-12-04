@@ -19,6 +19,13 @@ public class MovePlayer : MonoBehaviour
     private int inputXHash = Animator.StringToHash("inputX");
     private int inputYHash = Animator.StringToHash("inputY");
 
+    private Vector2 lastDirection = Vector2.down;
+    private int speedHash = Animator.StringToHash("Speed");
+    private Vector2 direcaoCandidata;
+
+    private float tempoMudancaDirecao;
+    private float atrasoDirecao = 0.02f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,8 +53,19 @@ public class MovePlayer : MonoBehaviour
     public void Mover(InputAction.CallbackContext context)
     {
         direcaoInput = context.ReadValue<Vector2>();
-        animator.SetFloat(inputXHash, direcaoInput.x);
-        animator.SetFloat(inputYHash, direcaoInput.y);
+
+        if (direcaoInput.sqrMagnitude > 0.01f)
+        {
+            Vector2 novaDirecao = direcaoInput.normalized;
+
+            if ((novaDirecao - direcaoCandidata).sqrMagnitude > 0.0001f)
+            {
+                direcaoCandidata = novaDirecao;
+                tempoMudancaDirecao = Time.time;
+            }
+        }
+
+
     }
 
     // Update is called once per frame
@@ -56,6 +74,19 @@ public class MovePlayer : MonoBehaviour
         Vector3 movimento = new Vector3(direcaoInput.x * right.x + direcaoInput.y * forward.x, 0, direcaoInput.x * right.z + direcaoInput.y * forward.z);
         Vector3 novaPosicao = meuRB.position + movimento * vel * Time.fixedDeltaTime;
         meuRB.MovePosition(novaPosicao);
+
+        if (direcaoInput.sqrMagnitude > 0.01f &&
+       Time.time - tempoMudancaDirecao >= atrasoDirecao)
+        {
+            lastDirection = direcaoCandidata;
+        }
+
+        animator.SetFloat(inputXHash, lastDirection.x);
+        animator.SetFloat(inputYHash, lastDirection.y);
+
+        animator.SetFloat(speedHash, direcaoInput.sqrMagnitude);
+
+        
     }
     public void ResetPositionHistory()
     {
