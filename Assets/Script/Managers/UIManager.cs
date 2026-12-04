@@ -8,6 +8,10 @@ public class UIManager : MonoBehaviour
 {
     [Header("Screens")]
     [SerializeField] private GameObject victoryScreen;
+    [SerializeField] private GameObject defeatScreen;
+    [SerializeField] private GameObject pauseScreen;
+    [SerializeField] private GameObject settingsScreen;
+
 
     [Header("HUD da Fila de Animais")]
     [SerializeField] private Transform queueContainer;
@@ -17,6 +21,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Color normalSlotColor = new Color(0.2f, 0.2f, 0.2f, 0.7f);
     [SerializeField] private Color selectedColor = new Color(0.85f, 0.15f, 0.15f, 1f);
     [SerializeField] private float selectedScale = 1.12f;
+   
+    private bool isPaused = false;
+    private bool levelEnded = false;
 
     private readonly List<GameObject> spawnedSlots = new List<GameObject>(); //Mantém as referências dos slots criados na ordem da fila
     private int currentSelectedIndex = -1;
@@ -39,15 +46,62 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        if (victoryScreen != null) victoryScreen.SetActive(false);
-        else Debug.LogWarning("Coloque a tela de vitória no Inspector do UIManager");
-        if (queueContainer == null) Debug.LogWarning("Coloque o QueueContainer no Inspector do UIManager");
-        if (slotPrefab == null) Debug.LogWarning("Coloque o SlotPrefab no Inspector do UIManager");
+        Time.timeScale = 1f;
+
+        if (victoryScreen != null)
+            victoryScreen.SetActive(false);
+
+        if (defeatScreen != null)
+            defeatScreen.SetActive(false);
+
+        if (pauseScreen != null)
+            pauseScreen.SetActive(false);
+
+        if (settingsScreen != null)
+            settingsScreen.SetActive(false);
+
+        isPaused = false;
+        levelEnded = false;
+
+        if (queueContainer == null)
+            Debug.LogWarning("Coloque o QueueContainer no Inspector do UIManager");
+
+        if (slotPrefab == null)
+            Debug.LogWarning("Coloque o SlotPrefab no Inspector do UIManager");
     }
 
     void ShowVictoryScreen()
     {
-        if (victoryScreen != null) victoryScreen.SetActive(true);
+        levelEnded = true;
+        isPaused = false;
+
+        Time.timeScale = 0f;
+
+        if (pauseScreen != null)
+            pauseScreen.SetActive(false);
+
+        if (settingsScreen != null)
+            settingsScreen.SetActive(false);
+
+        if (victoryScreen != null)
+            victoryScreen.SetActive(true);
+    }
+
+    public void ShowDefeatScreen()
+    {
+        levelEnded = true;
+        isPaused = false;
+
+        Time.timeScale = 0f;
+
+        if (pauseScreen != null)
+            pauseScreen.SetActive(false);
+
+        if (settingsScreen != null)
+            settingsScreen.SetActive(false);
+
+        if (defeatScreen != null)
+            defeatScreen.SetActive(true);
     }
 
     void HandleAnimalAdded(AnimalFollower animal)
@@ -166,5 +220,43 @@ public class UIManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("Menu");
+    }
+
+    public void PauseGame()
+    {
+        if (levelEnded || isPaused)
+            return;
+
+        isPaused = true;
+        Time.timeScale = 0f;
+
+        pauseScreen.SetActive(true);
+    }
+
+    public void ResumeGame()
+    {
+        isPaused = false;
+
+        if (pauseScreen != null)
+            pauseScreen.SetActive(false);
+
+        if (settingsScreen != null)
+            settingsScreen.SetActive(false);
+
+        Time.timeScale = 1f;
+    }
+
+    public void OpenSettings()
+    {
+        if (settingsScreen != null)
+            settingsScreen.SetActive(true);
+        else
+            Debug.LogWarning("Tela de configurações não foi atribuída!");
+    }
+
+    public void CloseSettings()
+    {
+        if (settingsScreen != null)
+            settingsScreen.SetActive(false);
     }
 }
