@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6707874736561104246}
   - component: {fileID: 5591436276693093587}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 1993358177428206509}
   - component: {fileID: 7980794634941205372}
   - component: {fileID: 6051096917480043169}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Sprit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -231,7 +231,7 @@ GameObject:
   - component: {fileID: 6219857251851952357}
   - component: {fileID: 7583335728408075919}
   - component: {fileID: 7799890777390268668}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -284,10 +284,9 @@ MonoBehaviour:
   patrolPoints:
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   stateMachine: {fileID: 2888053053026268756}
-  securityCameras: []
+  securityCameras:
+  - {fileID: 0}
   currentPoint: 0
   animator: {fileID: 0}
   visionAngle: 45
@@ -314,7 +313,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
