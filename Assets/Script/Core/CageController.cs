@@ -8,7 +8,7 @@ public class CageController : MonoBehaviour
     [Header("Configurações da Jaula")]
     [SerializeField] private bool startsOpen = false;
     [SerializeField] private float openInteractionTime = 1.5f;
-    private bool hasKey = false; //Verificação se o jogador possui a chave para abrir a jaula
+    [SerializeField] private KeyData requiredKey; //Verificação se o jogador possui a chave certa para abrir a jaula
 
     [Header("Pontos de Teleporte")]
     [SerializeField] private Transform interiorPoint;
@@ -27,6 +27,7 @@ public class CageController : MonoBehaviour
     private PlayerInput playerInput;
     private InputAction interactAction;
     private MovePlayer playerMovement;
+    private KeyInventory keyInventory;
 
     private bool playerInside;
     private bool interactHeld;
@@ -40,18 +41,6 @@ public class CageController : MonoBehaviour
         
     }
 
-    private void OnEnable()
-    {
-        Key.OnKeyCollected += HasKey;
-
-    }
-
-    public void OnDisable()
-    {
-        Key.OnKeyCollected -= HasKey;
-
-    }
-
     private void Update()
     {
         // Só conta o tempo enquanto a jaula estiver trancada
@@ -62,20 +51,25 @@ public class CageController : MonoBehaviour
         interactionTimer += Time.deltaTime;
         cageUI.SetProgress(interactionTimer / openInteractionTime);
 
-        Debug.Log(hasKey);
+        bool hasRequiredKey = keyInventory != null && keyInventory.HasKey(requiredKey);
 
         if (interactionTimer >= openInteractionTime)
         {
-            if (hasKey)
+            if (hasRequiredKey)
             {
                 OpenCage();
                 interactHeld = false;
             }
-            else Debug.Log("Você precisa da chave para abrir a jaula!");
+            else
+            {
+                string keyLabel = requiredKey != null ? requiredKey.KeyName : "específica";
+                Debug.Log($"Você precisa da chave ({keyLabel}) para abrir esta jaula");
+                interactionTimer = 0f;
+                cageUI.SetProgress(0f);
+                interactHeld = false;
+            }
         }
     }
-
-    void HasKey() => hasKey = true;
 
     public void OpenCage()
     {
@@ -120,6 +114,9 @@ public class CageController : MonoBehaviour
 
         playerInput = detectedInput;
         playerMovement = playerInput.GetComponent<MovePlayer>();
+        keyInventory = playerInput.GetComponent<KeyInventory>();
+        if (keyInventory == null) keyInventory = playerInput.GetComponentInParent<KeyInventory>();
+        if (keyInventory == null) keyInventory = FindAnyObjectByType<KeyInventory>();
 
         interactAction =
             playerInput.actions.FindAction("Interact", false);

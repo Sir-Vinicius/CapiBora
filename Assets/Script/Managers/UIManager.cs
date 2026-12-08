@@ -32,7 +32,7 @@ public class UIManager : MonoBehaviour
     {
         LevelExit.OnLevelCompleted += ShowVictoryScreen;
         FollowerManager.OnAnimalAddedToQueue += HandleAnimalAdded;
-        FollowerManager.OnAnimalRemovedFromQueue += HandleAnimalRemoved;
+        //FollowerManager.OnAnimalRemovedFromQueue += HandleAnimalRemoved;
         FollowerManager.OnSelectedSlotChanged += HandleSelectedSlotChanged;
     }
 
@@ -40,7 +40,7 @@ public class UIManager : MonoBehaviour
     {
         LevelExit.OnLevelCompleted -= ShowVictoryScreen;
         FollowerManager.OnAnimalAddedToQueue -= HandleAnimalAdded;
-        FollowerManager.OnAnimalRemovedFromQueue -= HandleAnimalRemoved;
+        //FollowerManager.OnAnimalRemovedFromQueue -= HandleAnimalRemoved;
         FollowerManager.OnSelectedSlotChanged -= HandleSelectedSlotChanged;
     }
 
@@ -134,7 +134,7 @@ public class UIManager : MonoBehaviour
         RefreshSelectionVisuals();
     }
 
-    void HandleAnimalRemoved(int slotIndex)
+    /*void HandleAnimalRemoved(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= spawnedSlots.Count) return;
 
@@ -149,7 +149,7 @@ public class UIManager : MonoBehaviour
         //Volta para seleção padrão (-1 -> vira 0 se ainda houver animais na fila)
         currentSelectedIndex = -1;
         RefreshSelectionVisuals();
-    }
+    }*/
 
     void HandleSelectedSlotChanged(int newSelectedIndex)
     {

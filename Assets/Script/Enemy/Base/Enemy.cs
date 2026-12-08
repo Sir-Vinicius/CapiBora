@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -31,6 +32,13 @@ public class Enemy : MonoBehaviour
     public Transform target;
     private Transform currentTarget;
     public UIManager uiManager;
+
+    //Pedro: Adicionado para a habilidade do Tatu
+    [Header("Stun")]
+    private bool isStunned = false;
+    private Coroutine stunCoroutine;
+
+    public bool IsStunned => isStunned;
 
     void OnEnable()
     {
@@ -225,5 +233,55 @@ public class Enemy : MonoBehaviour
 
         }
     }
+
+    public void Stun(float duration)
+    {
+        if (duration <= 0) return;
+
+        if (stunCoroutine != null)
+        {
+            StopCoroutine(stunCoroutine);
+        }
+
+        stunCoroutine = StartCoroutine(StunRoutine(duration));
+    }
     
+    IEnumerator StunRoutine(float duration)
+    {
+        isStunned = true;
+        currentTarget = null;
+
+        if (stateMachine != null)
+        {
+            stateMachine.ChangeState(EnemyStateMachine.EnemyState.Idle);
+        }
+
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+            agent.velocity = Vector3.zero;
+            agent.isStopped = true;
+        }
+
+        if (animator != null)
+        {
+            animator.SetFloat(inputXHash, 0f);
+            animator.SetFloat(inputYHash, 0f);
+        }
+
+        yield return new WaitForSeconds(duration);
+
+        isStunned = false;
+        stunCoroutine = null;
+        
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            agent.isStopped = false;
+        }
+
+        if (stateMachine != null)
+        {
+            stateMachine.ChangeState(EnemyStateMachine.EnemyState.Patrol);
+        }
+    }
 }

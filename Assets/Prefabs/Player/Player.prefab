@@ -106,8 +106,8 @@ GameObject:
   - component: {fileID: 6798806916989185733}
   - component: {fileID: 1011702120118302932}
   - component: {fileID: 7283408583105386919}
+  - component: {fileID: 3623256612128550342}
   - component: {fileID: 5746891741780319459}
-  - component: {fileID: 3098467717224092376}
   - component: {fileID: 3499913828298071044}
   - component: {fileID: 755151181535841120}
   m_Layer: 0
@@ -278,6 +278,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 142be6d8f4734924cac4a3ad6cab86aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityInput
+--- !u!114 &3623256612128550342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5833209826071993100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa89df056e5383a47b78c9aacf642fc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyInventory
 --- !u!65 &5746891741780319459
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -299,18 +311,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 9.789544, y: 13.1509495, z: 0.5}
   m_Center: {x: -0.99633366, y: -0.34876266, z: -0.000001715955}
---- !u!114 &3098467717224092376
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5833209826071993100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a2e5827e1c98914aa4c9e485bf3ca41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Key
 --- !u!114 &3499913828298071044
 MonoBehaviour:
   m_ObjectHideFlags: 0

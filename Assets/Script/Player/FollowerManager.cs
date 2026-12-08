@@ -21,7 +21,6 @@ public class FollowerManager : MonoBehaviour
 
     //Events
     public static event Action<AnimalFollower> OnAnimalAddedToQueue;
-    public static event Action<int> OnAnimalRemovedFromQueue;
     public static event Action<int> OnSelectedSlotChanged;
 
     void Start()
@@ -120,14 +119,7 @@ public class FollowerManager : MonoBehaviour
         TatuBolaAbility tatuBolaAbility = chosenAnimalTransform.GetComponent<TatuBolaAbility>();
         if (tatuBolaAbility != null)
         {
-            activeQueue.RemoveAt(targetIndex); //Remove o animal da fila
-            OnAnimalRemovedFromQueue?.Invoke(targetIndex); //Avisa o UIManager para remover o ícone da tela
-
             tatuBolaAbility.LaunchAbility(playerFacingDir); //Lança a habilidade do animal selecionado
-
-            selectedIndex = -1; //Reseta o índice selecionado
-            OnSelectedSlotChanged?.Invoke(selectedIndex); // Avisa a UI que não há mais seleção ativa
-            ReorganizeQueue(); //Reorganiza a fila após a remoção do animal
             return;
         }
 
@@ -139,7 +131,7 @@ public class FollowerManager : MonoBehaviour
         }
     }
 
-    void ReorganizeQueue()
+    /*void ReorganizeQueue()
     {
         for (int i = 0; i < activeQueue.Count; i++)
         {
@@ -160,5 +152,5 @@ public class FollowerManager : MonoBehaviour
                 animalFollower.StartFollowing(newLeader, positionTracker, newQueueIndex); 
             }
         }
-    }
+    }*/
 }

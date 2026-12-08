@@ -133,6 +133,9 @@ MonoBehaviour:
   speed: 12
   maxDistance: 10
   maxDuration: 2
+  enemyStunDuration: 3
+  waitDuration: 1.5
+  returnSpeed: 12
 --- !u!114 &569820014711178737
 MonoBehaviour:
   m_ObjectHideFlags: 0

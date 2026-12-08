@@ -13,6 +13,7 @@ public class AnimalFollower : MonoBehaviour
     public Sprite AnimalIcon => animalIcon;
 
     private Transform targetToFollow;
+    public Transform TargetToFollow => targetToFollow;
     private PositionTracker positionTracker;
     private int historyIndex;
     [SerializeField] private float followSpeed = 5f;
@@ -38,6 +39,25 @@ public class AnimalFollower : MonoBehaviour
         positionTracker = posTracker;
         historyIndex = indexInQueue; //Define qual ponto do histórico ele deve seguir
         isFollowing = true;
+    }
+
+    public bool TryGetDesiredFollowPosition(out Vector3 desiredPos)
+    {
+        desiredPos = transform.position;
+
+        if (positionTracker == null || positionTracker.PositionHistory.Count <= historyIndex)
+        {
+            return false;
+        }
+
+        int targetIndex = positionTracker.PositionHistory.Count - 1 - historyIndex;
+        if (targetIndex < 0 || targetIndex >= positionTracker.PositionHistory.Count)
+        {
+            return false;
+        }
+
+        desiredPos = positionTracker.PositionHistory[targetIndex];
+        return true;
     }
 
     void FixedUpdate()
