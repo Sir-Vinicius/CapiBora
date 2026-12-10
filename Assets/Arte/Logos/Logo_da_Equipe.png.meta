@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fb498ca320cebc848b00585e4910bb65
+guid: d039d119877bb8e4e903d7d92b6eb4b3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1530414082765921502
-    second: guarda 90_0
+      213: 7593444684493958439
+    second: Logo_da_Equipe_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 9
-  spritePivot: {x: 0.5, y: 0.1409619}
-  spritePixelsToUnits: 750
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: guarda 90_0
+      name: Logo_da_Equipe_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1500
-        height: 2000
+        height: 1500
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2236b7d0080e2cae0800000000000000
-      internalID: -1530414082765921502
+      spriteID: 72d27d075b5516960800000000000000
+      internalID: 7593444684493958439
       vertices: []
       indices: 
       edges: []
@@ -125,8 +125,8 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    spriteID: 
+    internalID: 0
     vertices: []
     indices: 
     edges: []
@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Logo_da_Equipe_0: 7593444684493958439
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

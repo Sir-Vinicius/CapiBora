@@ -25,6 +25,7 @@ public class AnimalFollower : MonoBehaviour
 
     private int inputXHash = Animator.StringToHash("inputX");
     private int inputYHash = Animator.StringToHash("inputY");
+    private int speedHash = Animator.StringToHash("Speed");
 
     private void Awake()
     {
@@ -82,6 +83,8 @@ public class AnimalFollower : MonoBehaviour
                 {
                     animator.SetFloat(inputXHash, playerMovement.direcaoInput.x);
                     animator.SetFloat(inputYHash, playerMovement.direcaoInput.y);
+
+                    animator.SetFloat(speedHash, playerMovement.direcaoInput.sqrMagnitude);
                 }
                 transform.position = Vector3.MoveTowards(transform.position, targetPos, followSpeed * Time.fixedDeltaTime);
                 

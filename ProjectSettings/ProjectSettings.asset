@@ -39,7 +39,11 @@ PlayerSettings:
     y: 0
     width: 1
     height: 1
-  m_SplashScreenLogos: []
+  m_SplashScreenLogos:
+  - logo: {fileID: 21300000, guid: 84c5e901b75caa04fa08c2d16ed18f27, type: 3}
+    duration: 2
+  - logo: {fileID: 7593444684493958439, guid: d039d119877bb8e4e903d7d92b6eb4b3, type: 3}
+    duration: 2
   m_VirtualRealitySplashScreen: {fileID: 0}
   m_HolographicTrackingLossScreen: {fileID: 0}
   defaultScreenWidth: 1024
