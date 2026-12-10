@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c16e3e999e81b0348990d1ce0d523bfd
+guid: b4c34a30f34af574fbeefced7fa133b8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8731078247939018324
-    second: guarda 225_0
+      213: -5383547314208042278
+    second: guarda 135_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,8 +50,8 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.51737344, y: 0.13515756}
-  spritePixelsToUnits: 750
+  spritePivot: {x: 0.5078971, y: 0.16702208}
+  spritePixelsToUnits: 600
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: guarda 225_0
+      name: guarda 135_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 45e8b8248650b2970800000000000000
-      internalID: 8731078247939018324
+      spriteID: ad21f11bd3cc945b0800000000000000
+      internalID: -5383547314208042278
       vertices: []
       indices: 
       edges: []

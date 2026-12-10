@@ -20,6 +20,8 @@ public class Enemy : MonoBehaviour
     private int inputXHash = Animator.StringToHash("inputX");
     private int inputYHash = Animator.StringToHash("inputY");
 
+    private int speedHash = Animator.StringToHash("Speed");
+
 
 
     [Header("Vision")]
@@ -84,6 +86,8 @@ public class Enemy : MonoBehaviour
 
         animator.SetFloat(inputXHash, directionAnimation.x);
         animator.SetFloat(inputYHash, directionAnimation.z);
+
+        animator.SetFloat(speedHash, agent.velocity.magnitude);
     }
 
 
