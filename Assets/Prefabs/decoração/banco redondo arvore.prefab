@@ -87,8 +87,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.88, y: 0.45, z: 2.88}
-  m_Center: {x: 0, y: 0.225, z: 0}
+  m_Size: {x: 2.88, y: 2.0601792, z: 2.88}
+  m_Center: {x: 0, y: 1.0300896, z: 0}
 --- !u!1 &7180073203031785544 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -92126000213755244, guid: c93fafd6ac9b6ad43bcc3e4f6d6056ea, type: 3}
