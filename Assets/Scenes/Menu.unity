@@ -298,7 +298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e74655233d176554396030865d652328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
-  cutsceneName: LevelFinal
+  cutsceneName: Cutscene
   mainMenuPanel: {fileID: 641052143}
   optionsPanel: {fileID: 2002310978}
   creditsPanel: {fileID: 1081364968}
