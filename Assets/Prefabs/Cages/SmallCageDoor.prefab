@@ -82,12 +82,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CageController
   startsOpen: 0
   openInteractionTime: 1.5
-  interiorPoint: {fileID: 6037685587920416128}
-  exteriorPoint: {fileID: 8481289382540062161}
-  formationSpacing: 0.6
+  requiredKey: {fileID: 0}
   followerManager: {fileID: 0}
   unlockSound: {fileID: 0}
   cageUI: {fileID: 178956030662246107, guid: 61b83467efda9d241b0e669e88b3820a, type: 3}
+  gate: {fileID: 8823480985547600213}
+  openingDirection: 0
+  openDistance: 6
+  openingDuration: 1
 --- !u!65 &5628202044937061311
 BoxCollider:
   m_ObjectHideFlags: 0

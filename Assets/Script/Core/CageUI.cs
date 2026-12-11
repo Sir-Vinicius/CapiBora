@@ -8,6 +8,8 @@ public class CageUI : MonoBehaviour
     [SerializeField] private Image progressRing;
     [SerializeField] private float heightOffset = 2f;
     [SerializeField] private Camera targetCamera;
+    [SerializeField] private Image lockedIcon;
+    [SerializeField] private Image unlockedIcon;
 
     private Transform currentCage;
 
@@ -22,6 +24,8 @@ public class CageUI : MonoBehaviour
 
         canvas.enabled = false;
         progressRing.fillAmount = 0f;
+        lockedIcon.enabled = false;
+        unlockedIcon.enabled = false;
     }
 
     private void LateUpdate()
@@ -38,10 +42,11 @@ public class CageUI : MonoBehaviour
             transform.rotation = targetCamera.transform.rotation;
     }
 
-    public void Show(Transform cage)
+    public void Show(Transform cage, bool isOpen)
     {
         currentCage = cage;
         progressRing.fillAmount = 0f;
+        UpdateLockIcon(isOpen);
         canvas.enabled = true;
     }
 
@@ -55,5 +60,17 @@ public class CageUI : MonoBehaviour
     public void SetProgress(float progress)
     {
         progressRing.fillAmount = Mathf.Clamp01(progress);
+    }
+
+    public void UpdateLockIcon(bool isOpen)
+    {
+        lockedIcon.enabled = !isOpen;
+        unlockedIcon.enabled = isOpen;
+    }
+
+    public void HideLockIcon()
+    {
+        lockedIcon.enabled = false;
+        unlockedIcon.enabled = false;
     }
 }
