@@ -1,5 +1,6 @@
-using MoreMountains.Tools;
 using System;
+using MoreMountains.Feedbacks;
+using MoreMountains.Tools;
 using UnityEngine;
 
 public class AnimalFollower : MonoBehaviour
@@ -12,10 +13,16 @@ public class AnimalFollower : MonoBehaviour
     [SerializeField] private Sprite animalIcon;
     public Sprite AnimalIcon => animalIcon;
 
+    [Header("Sons")]
+    [SerializeField] private MMF_Player footstepSound;
+
+
     private Transform targetToFollow;
     public Transform TargetToFollow => targetToFollow;
     private PositionTracker positionTracker;
     private int historyIndex;
+
+    [Header("Configuração de Movimento")]
     [SerializeField] private float followSpeed = 5f;
 
     private bool isFollowing = false;
@@ -88,6 +95,8 @@ public class AnimalFollower : MonoBehaviour
                 }
                 transform.position = Vector3.MoveTowards(transform.position, targetPos, followSpeed * Time.fixedDeltaTime);
                 
+                //som passos
+                if (Vector3.Distance(transform.position, targetPos) > 0.05f && !footstepSound.IsPlaying) footstepSound.PlayFeedbacks();
             }
         }
 

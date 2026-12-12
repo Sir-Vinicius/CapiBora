@@ -87,12 +87,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: caf2f3e06db317c4f8e4c113004e9151, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ded95bf38e5214e48bc4bba37ea1fdb6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 3, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -116,8 +116,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2, y: 1, z: 0.5}
-  m_Center: {x: 0, y: 0.21133333, z: 0}
+  m_Size: {x: 0.9506795, y: 1.4296436, z: 0.5}
+  m_Center: {x: -0.231816, y: -0.13325357, z: 0.0000036648246}
 --- !u!114 &3674108269589264700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalFollower
   isMainAnimal: 1
   animalIcon: {fileID: -2610432598781069918, guid: 20b5166e702844c4e8a830ea1cae428c, type: 3}
+  footstepSound: {fileID: 0}
   followSpeed: 5
 --- !u!54 &4920912357743709229
 Rigidbody:

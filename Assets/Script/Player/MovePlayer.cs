@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MoreMountains.Feedbacks;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,6 +9,10 @@ public class MovePlayer : MonoBehaviour
     [Header("Spawn")]
     [SerializeField] private Transform spawnPoint;
 
+    [Header("Sons")]
+    [SerializeField] private MMF_Player footstepSound;
+
+    [Header("Referências")]
     public Rigidbody meuRB;
     public Vector2 direcaoInput;
 
@@ -86,8 +91,10 @@ public class MovePlayer : MonoBehaviour
 
         animator.SetFloat(speedHash, direcaoInput.sqrMagnitude);
 
-        
+        //som passos
+        if (direcaoInput.sqrMagnitude > 0.01f && !footstepSound.IsPlaying) footstepSound.PlayFeedbacks();
     }
+
     public void ResetPositionHistory()
     {
         //positionHistory.Clear();

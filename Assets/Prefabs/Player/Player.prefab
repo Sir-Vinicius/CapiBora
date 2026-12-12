@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3553091264878012607}
   - component: {fileID: 2743813398217233965}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -110,7 +110,7 @@ GameObject:
   - component: {fileID: 5746891741780319459}
   - component: {fileID: 3499913828298071044}
   - component: {fileID: 755151181535841120}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -128,7 +128,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0.2588191, z: 0, w: 0.9659258}
   m_LocalPosition: {x: -3.81, y: 0.01, z: 3.15}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3553091264878012607}
   m_Father: {fileID: 0}
@@ -182,7 +182,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 1aa8db5aace407b41b058430ee7612b9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f2818a2713d803241af1e552e45acef9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -205,9 +205,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovePlayer
   spawnPoint: {fileID: 0}
+  footstepSound: {fileID: 0}
   meuRB: {fileID: 6798806916989185733}
   direcaoInput: {x: 0, y: 0}
-  vel: 5
+  vel: 6
 --- !u!114 &2381334154249923158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -309,7 +310,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 9.789544, y: 13.1509495, z: 0.5}
+  m_Size: {x: 9.789544, y: 13.1509495, z: 3.95}
   m_Center: {x: -0.99633366, y: -0.34876266, z: -0.000001715955}
 --- !u!114 &3499913828298071044
 MonoBehaviour:
