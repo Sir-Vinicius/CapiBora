@@ -19,6 +19,7 @@ public class TatuBolaAbility : MonoBehaviour
     private float distanceTraveled = 0f;
     private float timer = 0f;
     private string originalTag;
+    private Animator meuAnin;
 
     private enum AbilityPhase { None, Rolling, Waiting, Returning }
     private AbilityPhase currentPhase = AbilityPhase.None;
@@ -29,6 +30,7 @@ public class TatuBolaAbility : MonoBehaviour
     {
         originalTag = gameObject.tag;
         animalFollower = GetComponent<AnimalFollower>();
+        meuAnin = GetComponent<Animator>();
     }
 
     public void LaunchAbility(Vector3 direction, Transform playerTransform = null)
@@ -82,6 +84,7 @@ public class TatuBolaAbility : MonoBehaviour
         cycleRoutine = StartCoroutine(AbilityLifecycleRoutine());
 
         Debug.Log("Habilidade do Tatu foi usada");
+        meuAnin.SetTrigger("Habilidade");
     }
 
     IEnumerator AbilityLifecycleRoutine()
@@ -182,6 +185,7 @@ public class TatuBolaAbility : MonoBehaviour
         if (animalFollower != null)
         {
             animalFollower.enabled = true;
+            meuAnin.SetTrigger("Voltando");
         }
     }
 
