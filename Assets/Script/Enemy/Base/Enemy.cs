@@ -1,4 +1,5 @@
 using System.Collections;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -34,6 +35,9 @@ public class Enemy : MonoBehaviour
     public Transform target;
     private Transform currentTarget;
     public UIManager uiManager;
+
+    [Header("Audio")]
+    [SerializeField] private MMF_Player footstepSound;
 
     //Pedro: Adicionado para a habilidade do Tatu
     [Header("Stun")]
@@ -89,13 +93,14 @@ public class Enemy : MonoBehaviour
     void FixedUpdate()
     {
         Vector3 direction = agent.desiredVelocity;
-
         Vector3 directionAnimation = new Vector3(direction.x, 0, direction.z).normalized;
 
         animator.SetFloat(inputXHash, directionAnimation.x);
         animator.SetFloat(inputYHash, directionAnimation.z);
-
         animator.SetFloat(speedHash, agent.velocity.magnitude);
+
+        // Áudio dos passos
+        if (agent.velocity.magnitude > 0.1f && !footstepSound.IsPlaying) footstepSound.PlayFeedbacks();
     }
 
 
@@ -233,8 +238,7 @@ public class Enemy : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            uiManager.RestartLevel();
-
+            uiManager.ShowDefeatScreen();
         }
     }
 

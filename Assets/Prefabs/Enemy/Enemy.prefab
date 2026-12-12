@@ -299,6 +299,7 @@ MonoBehaviour:
     m_Bits: 192
   target: {fileID: 0}
   uiManager: {fileID: 0}
+  footstepSound: {fileID: 0}
 --- !u!65 &7583335728408075919
 BoxCollider:
   m_ObjectHideFlags: 0

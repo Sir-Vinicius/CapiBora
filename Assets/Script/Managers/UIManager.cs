@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MoreMountains.Feedbacks;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,6 +13,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject pauseScreen;
     [SerializeField] private GameObject settingsScreen;
 
+    [Header("Audio")]
+    [SerializeField] private MMF_Player victorySound;
+    [SerializeField] private MMF_Player defeatSound;
+    [SerializeField] private MMF_Player gameplaySound;
 
     [Header("HUD da Fila de Animais")]
     [SerializeField] private Transform queueContainer;
@@ -85,6 +90,9 @@ public class UIManager : MonoBehaviour
 
         if (victoryScreen != null)
             victoryScreen.SetActive(true);
+
+        gameplaySound?.StopFeedbacks();
+        victorySound?.PlayFeedbacks();
     }
 
     public void ShowDefeatScreen()
@@ -102,6 +110,9 @@ public class UIManager : MonoBehaviour
 
         if (defeatScreen != null)
             defeatScreen.SetActive(true);
+
+        gameplaySound?.StopFeedbacks();
+        defeatSound?.PlayFeedbacks();
     }
 
     void HandleAnimalAdded(AnimalFollower animal)
