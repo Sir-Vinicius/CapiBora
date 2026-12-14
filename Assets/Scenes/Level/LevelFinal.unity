@@ -133715,6 +133715,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 299822822}
+    - target: {fileID: 3323797274243770863, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4004882973334580802, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -133743,6 +133747,14 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4294967295
       objectReference: {fileID: 0}
+    - target: {fileID: 5858773811917452832, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
+      propertyPath: m_overrideHtmlColors
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858773811917452832, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
+      propertyPath: m_enableVertexGradient
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6889165229926633304, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -133753,7 +133765,7 @@ PrefabInstance:
       objectReference: {fileID: 299822822}
     - target: {fileID: 7150241455835961973, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 602
+      value: 515
       objectReference: {fileID: 0}
     - target: {fileID: 7930603841265216664, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
       propertyPath: m_Pivot.x
@@ -133835,6 +133847,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8154363574969404197, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 9110810620054292657, guid: 342322fefc433314591ef2f0ebcdaa75, type: 3}
     - target: {fileID: 8156862892335169446, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -133843,6 +133859,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8502334269050063079, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 9110810620054292657, guid: 342322fefc433314591ef2f0ebcdaa75, type: 3}
     - target: {fileID: 9092269475889271613, guid: 49ed8b6fb1863114ab3393201bf20da9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
